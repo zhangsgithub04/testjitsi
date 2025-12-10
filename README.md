@@ -1,36 +1,176 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AiGitsi - Video Conference App
+
+A modern, secure video conferencing application built with Next.js, React, Shadcn UI, and Jitsi Meet.
+
+## Features
+
+✨ **Beautiful UI** - Premium glassmorphic design with smooth animations
+🔒 **Secure** - End-to-end encrypted video calls powered by Jitsi Meet
+🎥 **HD Quality** - Crystal clear video and audio
+👥 **Unlimited Participants** - Host meetings with as many people as you need
+🌐 **No Account Required** - Just enter a room name and start meeting
+📱 **Responsive** - Works on desktop, tablet, and mobile devices
+
+## Tech Stack
+
+- **Next.js 16** - React framework with App Router
+- **TypeScript** - Type-safe development
+- **Shadcn UI** - Beautiful, accessible component library
+- **Tailwind CSS v4** - Modern utility-first CSS
+- **Jitsi Meet** - Open-source video conferencing platform
+- **Lucide React** - Beautiful icon library
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ installed
+- npm or yarn package manager
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd aigitsi
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-## Learn More
+## Usage
 
-To learn more about Next.js, take a look at the following resources:
+1. **Enter Your Name** - Type your display name
+2. **Create or Join a Room** - Enter a room name or click "Generate" for a random one
+3. **Click "Join Meeting"** - Start your video conference!
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Meeting Controls
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- 🎤 **Microphone** - Toggle audio on/off
+- 📹 **Camera** - Toggle video on/off
+- 🖥️ **Screen Share** - Share your screen
+- 💬 **Chat** - Open the chat panel
+- 👥 **Participants** - View participant list
+- ⚙️ **Settings** - Adjust audio/video settings
+- 📞 **Leave** - End the call
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+aigitsi/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx       # Root layout with metadata
+│   │   ├── page.tsx         # Main page component
+│   │   └── globals.css      # Global styles and animations
+│   ├── components/
+│   │   ├── ui/              # Shadcn UI components
+│   │   ├── landing-page.tsx # Landing page with room creation
+│   │   └── jitsi-meeting.tsx # Video conference component
+│   └── lib/
+│       └── utils.ts         # Utility functions
+├── public/                  # Static assets
+└── package.json
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Customization
+
+### Changing Colors
+
+Edit `src/app/globals.css` to modify the color scheme. The app uses CSS custom properties for theming.
+
+### Jitsi Configuration
+
+Modify the Jitsi options in `src/components/jitsi-meeting.tsx`:
+
+```typescript
+const options = {
+  roomName: roomName,
+  configOverwrite: {
+    // Add your custom Jitsi config here
+  },
+  interfaceConfigOverwrite: {
+    // Add your custom interface config here
+  },
+};
+```
+
+### Using Your Own Jitsi Server
+
+Replace `meet.jit.si` with your own Jitsi server domain in `jitsi-meeting.tsx`:
+
+```typescript
+const domain = 'your-jitsi-server.com';
+```
+
+## Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Import your repository on [Vercel](https://vercel.com)
+3. Deploy with one click!
+
+### Other Platforms
+
+Build the production bundle:
+
+```bash
+npm run build
+npm start
+```
+
+## Features in Detail
+
+### Landing Page
+- Animated gradient backgrounds
+- Glassmorphic card design
+- Random room name generator
+- Feature showcase
+- Responsive layout
+
+### Video Conference
+- Custom control bar
+- Real-time participant count
+- Audio/video toggle
+- Screen sharing
+- Chat integration
+- Settings panel
+- Fullscreen mode
+- Loading states
+- Smooth animations
+
+## Browser Support
+
+- Chrome/Edge (recommended)
+- Firefox
+- Safari
+- Opera
+
+## License
+
+MIT License - feel free to use this project for your own purposes!
+
+## Acknowledgments
+
+- [Jitsi Meet](https://jitsi.org/) - Open-source video conferencing
+- [Shadcn UI](https://ui.shadcn.com/) - Component library
+- [Next.js](https://nextjs.org/) - React framework
+- [Tailwind CSS](https://tailwindcss.com/) - CSS framework
+
+## Support
+
+For issues or questions, please open an issue on GitHub.
+
+---
+
+Built with ❤️ using Next.js and Jitsi Meet
